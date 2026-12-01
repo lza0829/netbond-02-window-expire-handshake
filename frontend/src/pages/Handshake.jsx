@@ -20,15 +20,16 @@ export default function Handshake() {
       </div>
       {err && <div className="err">{err}</div>}
       <table>
-        <thead><tr><th>编号</th><th>会话</th><th>步号</th><th>结果</th><th>时间</th></tr></thead>
+        <thead><tr><th>编号</th><th>会话</th><th>步号</th><th>结果</th><th>时间</th><th>备注</th></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
               <td className="mono">{r.id}</td>
               <td className="mono">{r.session_id}</td>
               <td className="mono">{r.step_no}</td>
-              <td><span className={"pill" + (r.result === "失败" ? " bad" : "")}>{r.result}</span></td>
+              <td><span className={"pill" + (r.result !== "通过" ? " bad" : "")}>{r.result}</span></td>
               <td className="mono">{r.at}</td>
+              <td>{r.detail || "-"}</td>
             </tr>
           ))}
         </tbody>

@@ -24,6 +24,12 @@ export default function Rules() {
             <option>废标留行</option>
           </select>
         </label>
+        <label>到期口径
+          <select value={rules.expiry_policy} onChange={(e) => setRules({ ...rules, expiry_policy: e.target.value })}>
+            <option>到期禁握</option>
+            <option>到期可续窗</option>
+          </select>
+        </label>
         <label>轮换策略
           <select value={rules.rotate_policy} onChange={(e) => setRules({ ...rules, rotate_policy: e.target.value })}>
             <option>旧证即废</option>
@@ -33,7 +39,7 @@ export default function Rules() {
         <button onClick={() => api("/配网规", { method: "POST", body: JSON.stringify(rules) }).then(load).catch((e) => setErr(String(e.message || e)))}>保存</button>
       </div>
       {err && <div className="err">{err}</div>}
-      <p className="mono">当前：窗{rules.window_sec}s · {rules.contend} · {rules.rollback_default} · {rules.rotate_policy}</p>
+      <p className="mono">当前：窗{rules.window_sec}s · {rules.contend} · {rules.rollback_default} · {rules.rotate_policy} · {rules.expiry_policy}</p>
     </div>
   );
 }

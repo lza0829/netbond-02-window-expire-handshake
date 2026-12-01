@@ -104,7 +104,18 @@ def init_schema(conn: sqlite3.Connection) -> None:
           window_sec INTEGER NOT NULL DEFAULT 120,
           contend TEXT NOT NULL DEFAULT '互斥拒开',
           rollback_default TEXT NOT NULL DEFAULT '收回凭证',
-          rotate_policy TEXT NOT NULL DEFAULT '旧证即废'
+          rotate_policy TEXT NOT NULL DEFAULT '旧证即废',
+          expiry_policy TEXT NOT NULL DEFAULT '到期禁握'
         );
         """
     )
+    _migrate(conn)
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """老库补列：到期口径默认「到期禁握」。"""
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(join_rules)").fetchall()}
+    if "expiry_policy" not in cols:
+        conn.execute(
+            "ALTER TABLE join_rules ADD COLUMN expiry_policy TEXT NOT NULL DEFAULT '到期禁握'"
+        )
